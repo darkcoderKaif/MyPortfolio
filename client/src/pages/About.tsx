@@ -25,8 +25,8 @@ export default function About() {
   ];
 
   return (
-    <div className="min-h-screen pt-20 pb-20 container mx-auto px-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div className="min-h-screen pt-28 pb-24 container mx-auto px-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
         {/* Left Column: Image/Visual */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -40,7 +40,9 @@ export default function About() {
             <div className="absolute inset-0 bg-zinc-900 overflow-hidden flex items-center justify-center">
               <img 
                 src={myProfileImg}
-                alt="Ali Raja" 
+                alt="Ali Raja - BCA Final Year Student and Aspiring Software Developer" 
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500 grayscale hover:grayscale-0"
               />
             </div>
@@ -53,8 +55,8 @@ export default function About() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <div className="mb-2 text-primary font-ui tracking-widest uppercase">Who I Am</div>
-          <GlitchText text="ALI RAJA" className="text-5xl md:text-6xl font-display font-bold mb-8 block" />
+          <p className="mb-2 text-primary font-ui tracking-widest uppercase" aria-label="Section label">Who I Am</p>
+          <GlitchText text="ALI RAJA" as="h1" className="text-5xl md:text-6xl font-display font-bold mb-8 block" />
           
           <div className="space-y-6 text-lg text-muted-foreground font-light leading-relaxed">
             <p>
@@ -71,7 +73,7 @@ export default function About() {
           </div>
 
           <div className="mt-12">
-            <h3 className="text-2xl font-display font-bold mb-6 text-white border-b border-border pb-2 inline-block">Tech Stack</h3>
+            <h2 className="text-2xl font-display font-bold mb-6 text-white border-b border-border pb-2 inline-block">Tech Stack</h2>
             <div className="flex flex-wrap gap-3">
               {skills.map((skill, i) => (
                 <Badge 
@@ -88,11 +90,11 @@ export default function About() {
       </div>
 
       {/* Experience Section */}
-      <div className="mt-24 max-w-4xl mx-auto">
-        <h2 className="text-4xl font-display font-bold mb-12 text-center">
+      <section className="mt-32 max-w-4xl mx-auto" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" className="text-4xl font-display font-bold mb-12 text-center">
           <span className="text-secondary">#</span> EXPERIENCE
         </h2>
-        <motion.div
+        <motion.article
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -102,23 +104,23 @@ export default function About() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
             <div>
               <h3 className="text-2xl font-display font-bold text-white">Web Development Intern — CloudEdge Solutions</h3>
-              <p className="text-secondary font-ui">June 2024 — September 2024</p>
+              <p className="text-secondary font-ui" aria-label="Employment period">June 2024 — September 2024</p>
             </div>
           </div>
-          <ul className="list-disc list-inside space-y-2 text-muted-foreground">
+          <ul className="list-disc list-inside space-y-2 text-muted-foreground" aria-label="Job responsibilities">
             <li>Developed responsive web interfaces using HTML and CSS.</li>
             <li>Collaborated with backend developers and integrated APIs.</li>
             <li>Optimized performance, improved UI/UX, and debugged issues.</li>
           </ul>
-        </motion.div>
-      </div>
+        </motion.article>
+      </section>
 
       {/* Education Section */}
-      <div className="mt-32 max-w-4xl mx-auto">
-        <h2 className="text-4xl font-display font-bold mb-12 text-center"><span className="text-secondary">#</span> EDUCATION</h2>
+      <section className="mt-32 max-w-4xl mx-auto" aria-labelledby="education-heading">
+        <h2 id="education-heading" className="text-4xl font-display font-bold mb-12 text-center"><span className="text-secondary">#</span> EDUCATION</h2>
         <div className="space-y-8">
           {education.map((edu, i) => (
-            <motion.div 
+            <motion.article 
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -128,14 +130,14 @@ export default function About() {
             >
               <div className="flex flex-col md:flex-row justify-between md:items-center mb-4">
                 <h3 className="text-2xl font-bold text-white group-hover:text-primary transition-colors">{edu.degree}</h3>
-                <span className="font-ui text-secondary">{edu.year}</span>
+                <time className="font-ui text-secondary" aria-label="Education period">{edu.year}</time>
               </div>
               <p className="text-lg font-ui text-muted-foreground mb-2">{edu.school}</p>
               <p className="text-muted-foreground/80">{edu.desc}</p>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

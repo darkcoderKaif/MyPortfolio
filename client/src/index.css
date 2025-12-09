@@ -25,7 +25,7 @@
   --color-ring: hsl(var(--ring));
 
   --font-sans: 'Inter', sans-serif;
-  --font-display: 'Orbitron', sans-serif;
+  --font-display: 'Poppins', sans-serif;
   --font-ui: 'Rajdhani', sans-serif;
 
   --radius: 0.5rem;
@@ -64,11 +64,85 @@
   --radius: 0.5rem;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   font-family: var(--font-sans);
   overflow-x: hidden;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Improvements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+h3 {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+p {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+}
+
+strong, b {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+/* Improved spacing utilities */
+section {
+  padding: 4rem 0;
+}
+
+.container {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Enhanced button hover effects */
+button, a {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Improved focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Better spacing for cards and containers */
+.card, .bg-card {
+  padding: 1.5rem;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button, [role="button"] {
+  transition: all 0.3s ease;
 }
 
 /* Custom Scrollbar */

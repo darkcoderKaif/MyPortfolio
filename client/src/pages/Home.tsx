@@ -1,7 +1,8 @@
 import HeroScene from "@/components/3d/HeroScene";
 import GlitchText from "@/components/ui/GlitchText";
+import TypingAnimation from "@/components/ui/TypingAnimation";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code, Cpu, Globe } from "lucide-react";
+import { ArrowRight, Code, Cpu, Globe, Download } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 
@@ -18,31 +19,84 @@ export default function Home() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
           >
-            <p className="text-secondary font-ui tracking-[0.2em] mb-4 text-sm md:text-base uppercase">
+            <p className="text-secondary font-ui tracking-[0.2em] mb-4 text-sm md:text-base uppercase" aria-label="Role and title">
               Ali Raja · BCA Final Year Student · Aspiring Software Developer
             </p>
             <GlitchText 
               text="BUILDING PRACTICAL DIGITAL SOLUTIONS" 
-              className="text-5xl md:text-7xl lg:text-9xl font-display font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-500"
+              as="h1"
+              className="text-5xl md:text-7xl lg:text-9xl font-display font-black tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-500"
             />
+            <div className="mb-8 h-8 md:h-10 lg:h-12 flex items-center justify-center">
+              <TypingAnimation 
+                text="Passionate about problem-solving, backend logic, and building useful digital solutions"
+                speed={60}
+                className="text-lg md:text-xl lg:text-2xl text-muted-foreground font-sans"
+              />
+            </div>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg md:text-xl font-sans leading-relaxed mb-10">
               Dedicated to solving real problems with clean logic, responsive UI, and reliable data flows.
               I enjoy turning ideas into useful digital products that feel fast, stable, and intuitive.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
               <Link href="/projects">
-                <Button size="lg" className="bg-primary hover:bg-primary/80 text-white border-0 font-ui text-lg px-8 h-14 rounded-none skew-x-[-10deg] hover:skew-x-[-5deg] transition-all duration-300">
-                  <span className="skew-x-[10deg] flex items-center gap-2">
-                    View Projects <ArrowRight size={18} />
-                  </span>
-                </Button>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button 
+                    size="lg" 
+                    className="bg-primary hover:bg-primary/80 text-white border-0 font-ui text-lg px-8 h-14 rounded-none skew-x-[-10deg] hover:skew-x-[-5deg] transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,0,255,0.4)]"
+                    aria-label="Navigate to projects page"
+                  >
+                    <span className="skew-x-[10deg] flex items-center gap-2">
+                      View Projects <ArrowRight size={18} aria-hidden="true" />
+                    </span>
+                  </Button>
+                </motion.div>
               </Link>
               <Link href="/contact">
-                <Button variant="outline" size="lg" className="border-secondary text-secondary hover:bg-secondary/10 font-ui text-lg px-8 h-14 rounded-none skew-x-[-10deg] hover:skew-x-[-5deg] transition-all duration-300">
-                  <span className="skew-x-[10deg]">Contact Me</span>
-                </Button>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button 
+                    variant="outline" 
+                    size="lg" 
+                    className="border-secondary text-secondary hover:bg-secondary/10 font-ui text-lg px-8 h-14 rounded-none skew-x-[-10deg] hover:skew-x-[-5deg] transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,255,0.3)]"
+                    aria-label="Navigate to contact page"
+                  >
+                    <span className="skew-x-[10deg]">Contact Me</span>
+                  </Button>
+                </motion.div>
               </Link>
+            </div>
+            
+            <div className="flex justify-center">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  size="lg"
+                  onClick={() => {
+                    const link = document.createElement('a');
+                    link.href = '/Ali_Raja_Resume.pdf';
+                    link.download = 'Ali_Raja_Resume.pdf';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                  }}
+                  className="bg-accent hover:bg-accent/80 text-white border-0 font-ui text-base px-6 h-12 rounded-none skew-x-[-10deg] hover:skew-x-[-5deg] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,0,85,0.4)]"
+                  aria-label="Download Ali Raja's resume PDF"
+                >
+                  <span className="skew-x-[10deg] flex items-center gap-2">
+                    <Download size={18} aria-hidden="true" />
+                    Download Resume
+                  </span>
+                </Button>
+              </motion.div>
             </div>
           </motion.div>
         </div>
@@ -87,15 +141,15 @@ export default function Home() {
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) {
   return (
-    <motion.div 
+    <motion.article 
       whileHover={{ y: -10 }}
       className="p-8 border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 transition-colors group"
     >
-      <div className="mb-6 bg-background/50 w-fit p-4 rounded-lg group-hover:shadow-[0_0_15px_rgba(255,0,255,0.3)] transition-shadow duration-300">
+      <div className="mb-6 bg-background/50 w-fit p-4 rounded-lg group-hover:shadow-[0_0_15px_rgba(255,0,255,0.3)] transition-shadow duration-300" aria-hidden="true">
         {icon}
       </div>
-      <h3 className="text-xl font-display font-bold mb-3">{title}</h3>
+      <h2 className="text-xl font-display font-bold mb-3">{title}</h2>
       <p className="text-muted-foreground leading-relaxed">{description}</p>
-    </motion.div>
+    </motion.article>
   );
 }

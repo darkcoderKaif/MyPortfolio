@@ -1,6 +1,6 @@
 import GlitchText from "@/components/ui/GlitchText";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Layers } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const projects = [
@@ -48,15 +48,15 @@ const projects = [
 
 export default function Projects() {
   return (
-    <div className="min-h-screen pt-24 pb-20 container mx-auto px-6">
-      <div className="mb-16">
-        <GlitchText text="SELECTED WORKS" className="text-5xl md:text-7xl font-display font-black mb-6" />
-        <p className="text-xl text-muted-foreground max-w-2xl">
+    <div className="min-h-screen pt-28 pb-24 container mx-auto px-6">
+      <div className="mb-20">
+        <GlitchText text="SELECTED WORKS" as="h1" className="text-5xl md:text-7xl font-display font-black mb-6" />
+        <p className="text-xl text-muted-foreground max-w-2xl leading-relaxed">
           A showcase of practical web applications and projects built with modern technologies, focusing on clean code, responsive design, and reliable functionality.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
         {projects.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} />
         ))}
@@ -73,38 +73,59 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="group relative"
+      whileHover={{ y: -8 }}
     >
-      <div className="relative overflow-hidden rounded-lg aspect-video mb-6 border border-border group-hover:border-primary/50 transition-colors">
-        <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity z-10 mix-blend-overlay"></div>
+      <div className="relative overflow-hidden rounded-lg aspect-video mb-6 border border-border group-hover:border-primary/50 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(255,0,255,0.2)]">
+        <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 mix-blend-overlay"></div>
         <img 
           src={project.image} 
-          alt={project.title} 
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:grayscale-0 grayscale" 
+          alt={`${project.title} project preview`}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 grayscale" 
         />
         
         {/* Overlay Links */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-black/40 backdrop-blur-sm">
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 bg-black/40 backdrop-blur-sm">
           <div className="flex gap-4">
-            <Button size="icon" className="rounded-full bg-white text-black hover:bg-primary hover:text-white">
-              <ExternalLink size={20} />
-            </Button>
-            <Button size="icon" className="rounded-full bg-white text-black hover:bg-secondary hover:text-black">
-              <Github size={20} />
-            </Button>
+            <motion.div
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button 
+                size="icon" 
+                className="rounded-full bg-white text-black hover:bg-primary hover:text-white transition-all duration-300"
+                aria-label={`View ${project.title} live demo`}
+              >
+                <ExternalLink size={20} />
+              </Button>
+            </motion.div>
+            <motion.div
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button 
+                size="icon" 
+                className="rounded-full bg-white text-black hover:bg-secondary hover:text-black transition-all duration-300"
+                aria-label={`View ${project.title} source code on GitHub`}
+              >
+                <Github size={20} />
+              </Button>
+            </motion.div>
           </div>
         </div>
       </div>
 
-      <div className="flex justify-between items-start mb-2">
-        <h3 className="text-3xl font-display font-bold text-white group-hover:text-primary transition-colors">{project.title}</h3>
-        <span className="text-xs font-ui border border-white/20 px-2 py-1 rounded text-muted-foreground">{project.category}</span>
+      <div className="flex justify-between items-start mb-3">
+        <h2 className="text-3xl font-display font-bold text-white group-hover:text-primary transition-colors duration-300">{project.title}</h2>
+        <span className="text-xs font-ui border border-white/20 px-2 py-1 rounded text-muted-foreground group-hover:border-primary/50 transition-colors" aria-label={`Project category: ${project.category}`}>{project.category}</span>
       </div>
       
-      <p className="text-muted-foreground mb-4 line-clamp-2">{project.description}</p>
+      <p className="text-muted-foreground mb-4 line-clamp-2 leading-relaxed">{project.description}</p>
       
       <div className="flex gap-3 text-sm font-ui text-secondary">
         {project.tech.map((t: string, i: number) => (
-          <span key={i}>#{t}</span>
+          <span key={i} className="group-hover:text-primary transition-colors duration-300">#{t}</span>
         ))}
       </div>
     </motion.div>
